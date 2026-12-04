@@ -12,7 +12,7 @@ public class Bent extends SubsystemBase {
 
   /** Creates a new Bent. */
   public Bent() {
-    m_IntakeMotor = new TalonFX(1234561234567890);
+    m_IntakeMotor = new TalonFX(123456);
   }
 
   @Override
