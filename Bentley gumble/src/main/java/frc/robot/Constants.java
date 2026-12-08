@@ -17,6 +17,6 @@ public final class Constants {
     public static final int kDriverControllerPort = 0;
   }
   public static class IntakeConstants {
-    
+    public static final int IntakeMotor = 45;
   }
 }
