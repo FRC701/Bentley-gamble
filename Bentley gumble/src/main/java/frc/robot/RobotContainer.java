@@ -26,7 +26,7 @@ public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   private final ExampleSubsystem m_exampleSubsystem = new ExampleSubsystem();
 private final Bent m_Bent = new Bent();
-private final IntakeSpin m_IntakeSpin = new IntakeSpin();
+
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController m_driverController =
       new CommandXboxController(OperatorConstants.kDriverControllerPort);
@@ -50,7 +50,7 @@ private final IntakeSpin m_IntakeSpin = new IntakeSpin();
     // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
     new Trigger(m_exampleSubsystem::exampleCondition)
         .onTrue(new ExampleCommand(m_exampleSubsystem));
-        m_driverController.y().onTrue(m_IntakeSpin);
+        m_driverController.y().onTrue(new IntakeSpin(m_Bent));
 
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
