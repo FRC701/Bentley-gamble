@@ -5,6 +5,8 @@
 package frc.robot.subsystems;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.Constants;
+
 import com.ctre.phoenix6.hardware.TalonFX;
 public class Bent extends SubsystemBase {
   
@@ -12,7 +14,7 @@ public class Bent extends SubsystemBase {
 
   /** Creates a new Bent. */
   public Bent() {
-    m_IntakeMotor = new TalonFX(123456);
+    m_IntakeMotor = new TalonFX(Constants.IntakeConstants.IntakeMotor);
   }
 public void SpinIntakeMotor(){
   m_IntakeMotor.setVoltage(10);
