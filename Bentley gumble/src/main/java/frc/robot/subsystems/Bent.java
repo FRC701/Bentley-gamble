@@ -4,6 +4,7 @@
 
 package frc.robot.subsystems;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 
@@ -23,6 +24,7 @@ public class Bent extends SubsystemBase {
   /** Creates a new Bent. */
   public Bent() {
     m_IntakeMotor = new TalonFX(Constants.IntakeConstants.IntakeMotor);
+    m_IntakeState = IntakeState.S_Spin;
   }
   public void runintakestate(){
     switch (m_IntakeState) {
@@ -49,6 +51,7 @@ public void SpinIntakeMotor(){
 
   @Override
   public void periodic() {
+    SmartDashboard.putString("IntakeState", m_IntakeState.toString());
     runintakestate();
     // This method will be called once per scheduler run
   }
