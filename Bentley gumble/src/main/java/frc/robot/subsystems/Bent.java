@@ -49,6 +49,7 @@ public void SpinIntakeMotor(){
 
   @Override
   public void periodic() {
+    runintakestate();
     // This method will be called once per scheduler run
   }
 }
