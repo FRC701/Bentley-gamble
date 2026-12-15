@@ -12,9 +12,30 @@ public class Bent extends SubsystemBase {
   
   private TalonFX m_IntakeMotor;
 
+  public IntakeState m_IntakeState;
+
+  public enum IntakeState {
+    S_Spin,
+    S_Stop,
+    S_Move
+  }
+
   /** Creates a new Bent. */
   public Bent() {
     m_IntakeMotor = new TalonFX(Constants.IntakeConstants.IntakeMotor);
+  }
+  public void runintakestate(){
+    switch (m_IntakeState) {
+      case S_Spin:
+      SpinIntakeMotor();
+      break;
+      case S_Stop:
+      StopIntakeMotor();
+      break;
+      case S_Move:
+      MoveIntakeMotor(12);
+      break;
+    }
   }
 public void SpinIntakeMotor(){
   m_IntakeMotor.setVoltage(10);
